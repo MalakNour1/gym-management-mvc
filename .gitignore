@@ -1,0 +1,30 @@
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+
+# JetBrains Rider & Visual Studio
+.idea/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local secrets & environment files
+appsettings.Development.json
+.env
+*.pfx
+
+# Local Databases (if using SQLite or LocalDB files inside repo)
+*.db
+*.sqlite
+*.mdf
+*.ldf
+
+# OS generated files
+.DS_Store
+Thumbs.db
