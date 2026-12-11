@@ -1,0 +1,11 @@
+using GymManagement.Mvc.Models.Enums;
+
+namespace GymManagement.Mvc.Models;
+
+public class Trainer
+{
+    public DateTime HireDate { get; set; }
+    public Speciality Speciality { get; set; }
+
+    public ICollection<Session> Sessions { get; set; } = default!;
+}
