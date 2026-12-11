@@ -1,3 +1,4 @@
+using System.Reflection;
 using GymManagement.Mvc.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -5,19 +6,20 @@ namespace GymManagement.Mvc.Contexts;
 
 public class GymDbContext : DbContext
 {
-    public GymDbContext(DbContextOptions<GymDbContext> options)
-        : base(options)
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
+        optionsBuilder.UseSqlServer(
+            "Server=.;Database=GymDB;Trusted_Connection=True;TrustServerCertificate=True;");
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(GymDbContext).Assembly); //Reflection
+        modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
     }
-    
-    DbSet<Member>  Members { get; set; }
-    DbSet<Trainer>  Trainers { get; set; }
-    DbSet<Session>  Sessions { get; set; }
-    DbSet<Plan>  Plans { get; set; }
-    DbSet<Membership>   Memberships { get; set; }
+
+    public DbSet<Member> Members { get; set; }
+    public DbSet<Trainer> Trainers { get; set; }
+    public DbSet<Session> Sessions { get; set; }
+    public DbSet<Plan> Plans { get; set; }
+    public DbSet<Membership> Memberships { get; set; }
 }
