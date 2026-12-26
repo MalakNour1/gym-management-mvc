@@ -9,7 +9,7 @@ public class GymDbContext : DbContext
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseSqlServer(
-            "Server=.;Database=GymDB;Trusted_Connection=True;TrustServerCertificate=True;");
+            "Server=.\\MSSQLSERVER01;Database=GymDB;Trusted_Connection=True;TrustServerCertificate=True;");
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
